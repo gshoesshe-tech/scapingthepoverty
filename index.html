@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escaping the Poverty System</title>
+  <meta name="description" content="A Solo Leveling-inspired personal growth RPG system for business, discipline, money, body, content, and mindset." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="scanline"></div>
+
+  <section id="enterScreen" class="enter-screen">
+    <div class="system-card enter-card">
+      <div class="system-chip">SYSTEM ONLINE</div>
+      <h1>ESCAPING THE<br><span>POVERTY SYSTEM</span></h1>
+      <p class="enter-subtitle">Clear quests. Earn lessons. Build the version of yourself that can’t go back.</p>
+      <div class="enter-terminal">
+        <p>[ STATUS ] Waiting for Hunter confirmation...</p>
+        <p>[ OBJECTIVE ] Become disciplined enough to handle the life you’re asking for.</p>
+      </div>
+      <button id="enterBtn" class="primary-btn">ENTER SYSTEM</button>
+    </div>
+  </section>
+
+  <main id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">EPS</div>
+        <div>
+          <h2>Escaping</h2>
+          <p>Poverty System</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+        <button class="nav-btn" data-page="quests">Daily Quests</button>
+        <button class="nav-btn" data-page="character">Character</button>
+        <button class="nav-btn" data-page="stats">Stats</button>
+        <button class="nav-btn" data-page="boss">Boss Fights</button>
+        <button class="nav-btn" data-page="lessons">Lessons</button>
+        <button class="nav-btn" data-page="failure">Failure Log</button>
+        <button class="nav-btn" data-page="content">Content Training</button>
+        <button class="nav-btn" data-page="weekly">Weekly Review</button>
+        <button class="nav-btn" data-page="settings">Settings</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Current Mission</p>
+        <strong>Build the system that won’t let you go back.</strong>
+      </div>
+    </aside>
+
+    <section class="mobile-topbar">
+      <div class="brand compact">
+        <div class="brand-mark">EPS</div>
+        <div>
+          <h2>EPS</h2>
+          <p>System Online</p>
+        </div>
+      </div>
+      <select id="mobileNav" class="mobile-nav">
+        <option value="dashboard">Dashboard</option>
+        <option value="quests">Daily Quests</option>
+        <option value="character">Character</option>
+        <option value="stats">Stats</option>
+        <option value="boss">Boss Fights</option>
+        <option value="lessons">Lessons</option>
+        <option value="failure">Failure Log</option>
+        <option value="content">Content Training</option>
+        <option value="weekly">Weekly Review</option>
+        <option value="settings">Settings</option>
+      </select>
+    </section>
+
+    <section class="main-panel">
+      <header class="top-status">
+        <div>
+          <p class="eyebrow">SYSTEM STATUS</p>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="top-actions">
+          <button id="resetTodayBtn" class="ghost-btn">Reset Today</button>
+          <button id="exportBtn" class="ghost-btn">Export Save</button>
+        </div>
+      </header>
+
+      <section id="dashboard" class="page active">
+        <div class="dashboard-grid">
+          <div class="system-card character-card">
+            <div class="character-stage">
+              <div id="avatar" class="avatar awakening">
+                <div class="aura"></div>
+                <div class="avatar-head"></div>
+                <div class="avatar-body"></div>
+                <div class="avatar-legs"></div>
+                <div class="avatar-shadow"></div>
+              </div>
+            </div>
+            <div class="character-info">
+              <p class="eyebrow">HUNTER PROFILE</p>
+              <h2 id="profileName">Benz Villamin</h2>
+              <p id="profileTitle" class="title-badge">F-Rank — Surviving</p>
+              <div class="exp-wrap">
+                <div class="exp-label">
+                  <span id="levelText">Level 1</span>
+                  <span id="expText">0 / 100 EXP</span>
+                </div>
+                <div class="exp-bar"><div id="expFill"></div></div>
+              </div>
+              <div class="mini-stats">
+                <div><span id="coinText">0</span><p>Coins</p></div>
+                <div><span id="streakText">0</span><p>Streak</p></div>
+                <div><span id="lessonTokenText">0</span><p>Lesson Tokens</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="system-card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">TODAY'S QUESTS</p>
+                <h2 id="todayProgress">0 / 8 cleared</h2>
+              </div>
+              <span id="todayRank" class="rank-pill">E-Rank Day</span>
+            </div>
+            <div id="dashboardQuestList" class="quest-list compact-list"></div>
+          </div>
+
+          <div class="system-card">
+            <p class="eyebrow">WEEKLY BOSS</p>
+            <h2 id="weeklyBossTitle">Clear Pending Orders</h2>
+            <p id="weeklyBossDesc" class="muted">Finish all orders that need sorting, packing, or tracking.</p>
+            <div class="exp-wrap">
+              <div class="exp-label">
+                <span>Progress</span>
+                <span id="bossProgressText">0%</span>
+              </div>
+              <div class="exp-bar"><div id="bossFill"></div></div>
+            </div>
+            <button id="bossProgressBtn" class="primary-btn small">Add Progress</button>
+          </div>
+
+          <div class="system-card lesson-card">
+            <p class="eyebrow">LESSON OF THE DAY</p>
+            <h2>Pain converted into wisdom.</h2>
+            <p class="muted">Write one lesson before the day ends. This is how mistakes become part of your system.</p>
+            <textarea id="quickLessonInput" placeholder="What did today teach you?"></textarea>
+            <button id="quickLessonBtn" class="primary-btn small">Record Lesson</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="quests" class="page">
+        <div class="two-col">
+          <div class="system-card">
+            <div class="card-head">
+              <div>
+                <p class="eyebrow">REQUIRED DAILY QUESTS</p>
+                <h2>Minimum to not fall off</h2>
+              </div>
+              <button id="clearAllRequiredBtn" class="ghost-btn">Clear All</button>
+            </div>
+            <div id="requiredQuestList" class="quest-list"></div>
+          </div>
+
+          <div class="system-card">
+            <p class="eyebrow">OPTIONAL SIDE QUESTS</p>
+            <h2>Bonus EXP if you’re locked in</h2>
+            <div id="optionalQuestList" class="quest-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="character" class="page">
+        <div class="two-col">
+          <div class="system-card character-showcase">
+            <p class="eyebrow">CHARACTER EVOLUTION</p>
+            <h2 id="characterStageName">Awakening Phase</h2>
+            <div class="character-stage large">
+              <div id="avatarLarge" class="avatar awakening">
+                <div class="aura"></div>
+                <div class="avatar-head"></div>
+                <div class="avatar-body"></div>
+                <div class="avatar-legs"></div>
+                <div class="avatar-shadow"></div>
+              </div>
+            </div>
+            <p id="characterStageDesc" class="muted center">Starting from zero. The system has awakened.</p>
+          </div>
+
+          <div class="system-card">
+            <p class="eyebrow">UNLOCKS</p>
+            <h2>Growth Milestones</h2>
+            <div id="unlockList" class="unlock-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="stats" class="page">
+        <div class="system-card">
+          <p class="eyebrow">LIFE STATS</p>
+          <h2>Where your real growth is going</h2>
+          <div id="statsList" class="stats-list"></div>
+        </div>
+      </section>
+
+      <section id="boss" class="page">
+        <div class="two-col">
+          <div class="system-card">
+            <p class="eyebrow">ACTIVE BOSS FIGHT</p>
+            <h2 id="bossPageTitle">Clear Pending Orders</h2>
+            <p id="bossPageDesc" class="muted">Finish all orders that need sorting, packing, or tracking.</p>
+            <label class="field-label">Progress percent</label>
+            <input id="bossProgressInput" type="range" min="0" max="100" value="0" />
+            <div class="boss-actions">
+              <button id="saveBossBtn" class="primary-btn small">Save Progress</button>
+              <button id="defeatBossBtn" class="ghost-btn">Defeat Boss</button>
+            </div>
+          </div>
+
+          <div class="system-card">
+            <p class="eyebrow">BOSS IDEAS</p>
+            <h2>Pick one when needed</h2>
+            <div id="bossIdeas" class="idea-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="lessons" class="page">
+        <div class="two-col">
+          <div class="system-card">
+            <p class="eyebrow">RECORD LESSON</p>
+            <h2>What did the system teach you?</h2>
+            <input id="lessonTitle" placeholder="Lesson title" />
+            <select id="lessonCategory">
+              <option>Business</option>
+              <option>Money</option>
+              <option>Content</option>
+              <option>Discipline</option>
+              <option>Life</option>
+              <option>Systems</option>
+            </select>
+            <textarea id="lessonNote" placeholder="Write the lesson here..."></textarea>
+            <button id="addLessonBtn" class="primary-btn">Save Lesson</button>
+          </div>
+
+          <div class="system-card">
+            <p class="eyebrow">LESSON LIBRARY</p>
+            <h2>Your personal book of wisdom</h2>
+            <div id="lessonList" class="log-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="failure" class="page">
+        <div class="two-col">
+          <div class="system-card">
+            <p class="eyebrow">FAILURE LOG</p>
+            <h2>Turn mistakes into systems</h2>
+            <input id="failureWhat" placeholder="What happened?" />
+            <textarea id="failureCause" placeholder="Why did it happen?"></textarea>
+            <textarea id="failureRule" placeholder="What rule/system prevents this next time?"></textarea>
+            <button id="addFailureBtn" class="primary-btn">Log Failure</button>
+          </div>
+          <div class="system-card">
+            <p class="eyebrow">ANTI-FAILURE RULES</p>
+            <h2>Rules that keep you from going back</h2>
+            <div id="failureList" class="log-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="content" class="page">
+        <div class="two-col">
+          <div class="system-card">
+            <p class="eyebrow">CONTENT TRAINING</p>
+            <h2>Practice hooks and ideas</h2>
+            <textarea id="hookInput" placeholder="Write 3 hooks or one content idea..."></textarea>
+            <button id="saveHookBtn" class="primary-btn">Save Content Practice</button>
+          </div>
+          <div class="system-card">
+            <p class="eyebrow">SAVED PRACTICE</p>
+            <h2>Hooks, captions, video ideas</h2>
+            <div id="hookList" class="log-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="weekly" class="page">
+        <div class="system-card">
+          <p class="eyebrow">WEEKLY REVIEW</p>
+          <h2>Review the system, don’t just survive the week</h2>
+          <div class="review-grid">
+            <textarea id="reviewCompleted" placeholder="What did I complete this week?"></textarea>
+            <textarea id="reviewAvoided" placeholder="What did I avoid?"></textarea>
+            <textarea id="reviewMoney" placeholder="What made or wasted money?"></textarea>
+            <textarea id="reviewNext" placeholder="What is next week's boss fight?"></textarea>
+          </div>
+          <button id="saveReviewBtn" class="primary-btn">Save Weekly Review</button>
+          <div id="reviewList" class="log-list wide"></div>
+        </div>
+      </section>
+
+      <section id="settings" class="page">
+        <div class="two-col">
+          <div class="system-card">
+            <p class="eyebrow">PROFILE SETTINGS</p>
+            <h2>Customize your system</h2>
+            <label class="field-label">Name</label>
+            <input id="settingName" placeholder="Benz Villamin" />
+            <label class="field-label">Current Mission</label>
+            <input id="settingMission" placeholder="Build the system that won’t let you go back." />
+            <button id="saveSettingsBtn" class="primary-btn">Save Settings</button>
+          </div>
+
+          <div class="system-card danger-card">
+            <p class="eyebrow">SYSTEM CONTROL</p>
+            <h2>Reset all progress</h2>
+            <p class="muted">This will delete your local save from this browser only.</p>
+            <button id="hardResetBtn" class="danger-btn">Hard Reset System</button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
